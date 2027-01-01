@@ -6,6 +6,7 @@ const SITE = (process.env.SITE_URL || 'https://apna-mart-daska.vercel.app').repl
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
 const { PRODUCTS } = await server.ssrLoadModule('/src/data/products.ts');
 const { BLOGS } = await server.ssrLoadModule('/src/data/blogs.ts');
+await (await server.ssrLoadModule('/src/data/sheet.ts')).loadSheet();
 await server.close();
 
 const base = readFileSync('dist/index.html', 'utf8');
