@@ -1,5 +1,5 @@
 export type Category = 
-  | 'Biscuits' | 'Chocolates'  | 'Beverages'  | 'Snacks'  | 'Health and beauty'  | 'Vitamins'  | 'Candies'  | 'Mobile Accessories'  | 'Imported Snacks'  | 'Daily Essentials'  | 'Baby and Baba'  | 'Laundary'  | 'Kitchen'  | 'R.S 400'  | 'Daska Specialties';
+  | 'Biscuits' | 'Chocolates'  | 'Beverages'  | 'Snacks'  | 'Health and beauty'  | 'Vitamins'  | 'Candies'  | 'Mobile Accessories'  | 'Imported Snacks'  | 'Daily Essentials'  | 'Baby and Baba'  | 'Laundry'  | 'Kitchen'  | 'R.S 400'  | 'Daska Specialties';
 
 export interface Product {
   id: string;
@@ -32,7 +32,7 @@ export const CATEGORIES: Category[] = [
   'Imported Snacks',
   'Daily Essentials',
   'Baby and Baba',
-  'Laundary',
+  'Laundry',
   'Kitchen',
   'R.S 400',
   'Daska Specialties',
@@ -705,7 +705,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'glow-and-lovely-unilever',
     name: 'Glow & Lovely Advanced Multivitamin Face Cream',
-    category: 'health and beauty',
+    category: 'Health and beauty',
     price: 750,
     rating: 4.6,
     reviews: 840,
@@ -770,7 +770,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'surf-excel-washing-powder',
     name: 'Surf Excel Quick Wash Detergent Powder',
-    category: 'Laundary',
+    category: 'Laundry',
     price: 620,
     rating: 4.9,
     reviews: 1560,
@@ -900,7 +900,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bonus-active-washing-powder',
     name: 'Bonus Active Detergent Powder',
-    category: 'Laundary',
+    category: 'Laundry',
     price: 450,
     rating: 4.4,
     reviews: 350,
@@ -913,7 +913,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'express-power-washing-powder',
     name: 'Express Power Detergent Powder',
-    category: 'Laundary',
+    category: 'Laundry',
     price: 490,
     rating: 4.3,
     reviews: 210,
@@ -926,7 +926,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'brite-maximum-power-detergent',
     name: 'Brite Maximum Power Washing Powder',
-    category: 'Laundary',
+    category: 'Laundry',
     price: 640,
     rating: 4.6,
     reviews: 490,
@@ -939,7 +939,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bonus-tristar-detergent',
     name: 'Bonus Tristar Detergent Powder',
-    category: 'Laundary',
+    category: 'Laundry',
     price: 300,
     rating: 4.3,
     reviews: 190,
