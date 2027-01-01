@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { Star, ShoppingBag, ArrowLeft, Rotate3d, Check } from 'lucide-react';
+import { ShoppingBag, ArrowLeft, Rotate3d, Check } from 'lucide-react';
 import { PRODUCTS, type Product } from '@/data/products';
 import ProductCard from '@/components/ProductCard';
 import SEO from '@/components/SEO';
@@ -116,15 +116,6 @@ export default function ProductDetails({ onAdd }: ProductDetailsProps) {
             {product.category}
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold text-gold-50 mb-3">{product.name}</h1>
-          
-          <div className="flex items-center gap-3 mb-4">
-            <div className="flex items-center gap-1">
-              <Star className="w-5 h-5 fill-gold-300 text-gold-300" />
-              <span className="font-bold text-gold-50">{product.rating}</span>
-            </div>
-            <span className="text-gold-100/40">•</span>
-            <span className="text-sm text-gold-100/60">{product.reviews} Customer Reviews</span>
-          </div>
 
           <p className="text-gold-100/70 text-base mb-6 leading-relaxed">
             {product.tagline}. Fresh stock guaranteed directly from official distribution channels in Daska.

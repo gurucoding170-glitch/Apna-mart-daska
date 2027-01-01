@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Star, Plus, Check } from 'lucide-react';
+import { Plus, Check } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Product } from '@/data/products';
@@ -54,10 +54,6 @@ export default function ProductCard({ product, onAdd, index }: ProductCardProps)
           <h3 className="font-semibold text-gold-50 text-sm leading-tight group-hover:text-gold-300 transition-colors">
             {product.name}
           </h3>
-          <div className="flex items-center gap-1 shrink-0">
-            <Star className="w-3.5 h-3.5 fill-gold-300 text-gold-300" />
-            <span className="text-xs font-medium text-gold-100/70">{product.rating}</span>
-          </div>
         </div>
         <p className="text-xs text-gold-100/40 mb-3 line-clamp-1">{product.tagline}</p>
         <div className="flex items-center justify-between">
