@@ -33,7 +33,7 @@ export default function CheckoutModal({ open, onClose, cart }: CheckoutModalProp
 
     // 2. Format Items List
     const itemsText = items
-      .map((item) => `• ${item.product.title} (x${item.quantity}) - PKR ${item.product.price * item.quantity}`)
+      .map((item) => `• ${item.product.name} (x${item.quantity}) - PKR ${item.product.price * item.quantity}`)
       .join('\n');
 
     // 3. Format Message
@@ -52,6 +52,14 @@ ${itemsText}
 💰 *Total Amount:* PKR ${total}
 
 _Payment Mode: Cash on Delivery_`;
+
+    // Orders sheet mein record (jawab ka intezar nahi, WhatsApp na ruke)
+    fetch('https://script.google.com/macros/s/AKfycbwX8CmyxwtvSt9t6ZM6VBaKW6BeTe3aRRJnr90gLGZKLZMmz05-IYliKhxUW0Deot4hMg/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      body: JSON.stringify({ name: name.trim(), phone: `'${phone.trim()}`, address: `${area}, ${address.trim()}`, items: itemsText, total }),
+    }).catch(() => {});
 
     // 4. Open WhatsApp
     const whatsappUrl = `https://wa.me/${storeWhatsAppNumber}?text=${encodeURIComponent(message)}`;
@@ -150,7 +158,7 @@ _Payment Mode: Cash on Delivery_`;
                           className="flex justify-between text-sm text-gold-100/70"
                         >
                           <span>
-                            {item.product.title} × {item.quantity}
+                            {item.product.name} × {item.quantity}
                           </span>
                           <span>PKR {item.product.price * item.quantity}</span>
                         </div>
