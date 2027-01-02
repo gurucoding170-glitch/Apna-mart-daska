@@ -25,7 +25,17 @@ export function productWeight(p: Product): number {
   return 600; // biscuits, candies, chocolate ke box
 }
 
-export const deliveryCharge = (items: { product: Product; quantity: number }[]) =>
-  items.length
-    ? Math.ceil((items.reduce((g, i) => g + productWeight(i.product) * i.quantity, 0) + PACKING_G) / 1000) * RATE_PER_KG
-    : 0;
+export const CITY = 'Daska City';
+export const OUTSIDE = 'Daska se bahar / village';
+export const SAME_DAY_EXTRA = 200;
+
+// Daska city: order ke hisaab se flat rate. Bahar: wazan ke hisaab se courier.
+export function deliveryCharge(items: { product: Product; quantity: number }[], area: string, sameDay = false) {
+  if (!items.length || !area) return 0;
+  if (area === CITY) {
+    const sub = items.reduce((t, i) => t + i.product.price * i.quantity, 0);
+    return (sub >= 5000 ? 0 : sub >= 2000 ? 50 : 100) + (sameDay ? SAME_DAY_EXTRA : 0);
+  }
+  const grams = items.reduce((g, i) => g + productWeight(i.product) * i.quantity, 0) + PACKING_G;
+  return Math.ceil(grams / 1000) * RATE_PER_KG;
+}
