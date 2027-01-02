@@ -66,7 +66,7 @@ export default function App() {
             element={
               <>
                 <Hero />
-                <ProductGrid
+                <ProductGrid onCategory={setActiveCategory}
                   search={search}
                   activeCategory={activeCategory}
                   onAdd={handleAdd}
