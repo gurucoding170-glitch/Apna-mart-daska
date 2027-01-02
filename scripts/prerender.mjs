@@ -32,9 +32,18 @@ function page(path, title, desc, body, schema) {
 const list = PRODUCTS.map((p) => link(productPath(p), `${p.name} - Rs ${p.price}`)).join('');
 page('/', 'Apna Daska Mart | Snacks, Chocolates & Grocery in Daska',
   'Imported aur local snacks, chocolates aur grocery, Daska. WhatsApp par order karein.',
-  `<h1>Apna Daska Mart</h1><p>Snacks, chocolates aur grocery in Daska. WhatsApp: +92 305 6241497</p><ul>${list}</ul>`,
+  `<h1>Apna Daska Mart</h1><p>Snacks, chocolates aur grocery in Daska. WhatsApp: +92 305 6241497</p><ul>${[...new Set(PRODUCTS.map((p) => p.category))].map((c) => link('/category/' + c.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), c)).join('')}</ul><ul>${list}</ul>`,
   { '@context': 'https://schema.org', '@type': 'GroceryStore', name: 'Apna Daska Mart', url: SITE, telephone: '+923056241497',
     address: { '@type': 'PostalAddress', addressLocality: 'Daska', addressRegion: 'Punjab', addressCountry: 'PK' } });
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const cats = [...new Set(PRODUCTS.map((p) => p.category))];
+for (const c of cats) {
+  const items = PRODUCTS.filter((p) => p.category === c);
+  page(`/category/${slug(c)}`, `${c} in Daska | Apna Daska Mart`,
+    `${c} online order karein: ${items.length} items, Daska mein ghar tak delivery, cash on delivery.`,
+    `<h1>${esc(c)} in Daska</h1><ul>${items.map((p) => link(productPath(p), `${p.name} - Rs ${p.price}`)).join('')}</ul>`);
+}
 
 for (const p of PRODUCTS) {
   page(productPath(p), `${p.name} Price in Daska | Apna Daska Mart`,
