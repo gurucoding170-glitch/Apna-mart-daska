@@ -18,7 +18,7 @@ export default function CheckoutModal({ open, onClose, cart }: CheckoutModalProp
   const [address, setAddress] = useState('');
   const [status, setStatus] = useState<'form' | 'loading' | 'success'>('form');
 
-  const deliveryFee = subtotal >= 2000 ? 0 : 150;
+  const deliveryFee = subtotal >= 2000 ? 0 : 299;
   const total = subtotal + deliveryFee;
 
   const canSubmit = name.trim() && phone.trim() && area && address.trim();

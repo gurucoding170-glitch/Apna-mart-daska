@@ -9,7 +9,7 @@ interface CartDrawerProps {
   onCheckout: () => void;
 }
 
-const DELIVERY_FEE = 150;
+const DELIVERY_FEE = 299;
 const FREE_DELIVERY_THRESHOLD = 2000;
 
 export default function CartDrawer({
