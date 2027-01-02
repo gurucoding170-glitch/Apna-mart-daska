@@ -35,7 +35,7 @@ export async function loadSheet() {
       const price = Number(r.price?.replace(/[^\d.]/g, ''));
       if (!r.id || !r.name || !price || r.in_stock?.toLowerCase() === 'no') continue;
       const base = old.get(r.id) ?? { rating: 0, reviews: 0, gradient: 'from-cocoa-800 to-cocoa-900' };
-      next.push({ ...base, id: r.id, name: r.name, price, category: r.category as Category, tagline: r.tagline ?? '', image: r.image ?? '' });
+      next.push({ ...base, id: r.id, name: r.name, price, category: r.category as Category, tagline: r.tagline ?? '', image: r.image ?? '', ...{ weight_g: r.weight_g } });
     }
     if (next.length) PRODUCTS.splice(0, PRODUCTS.length, ...next);
   } catch {
