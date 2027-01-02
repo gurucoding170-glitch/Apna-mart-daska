@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, ShoppingCart, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CATEGORIES, type Category } from '@/data/products';
+import { CATEGORIES, PRODUCTS, type Category } from '@/data/products';
 import Logo from './Logo';
 
 interface HeaderProps {
@@ -21,7 +21,7 @@ export default function Header({
   cartCount,
   onCartClick,
 }: HeaderProps) {
-  const pills: (Category | 'All')[] = ['All', ...CATEGORIES];
+  const pills: (Category | 'All')[] = ['All', ...CATEGORIES.filter((c) => PRODUCTS.some((p) => p.category === c))];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-gold-300/15">

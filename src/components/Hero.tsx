@@ -2,14 +2,16 @@ import { Truck } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="px-4 pt-28 pb-10 text-center">
-      <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-        <span className="gold-gradient-text">Apna Daska Mart</span>
-      </h1>
-      <p className="mt-4 text-lg text-gold-100/70">Daska ki online grocery, ghar tak delivery. Cash on delivery.</p>
-      <div className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold-300/30 text-gold-200 text-sm">
-        <Truck className="w-4 h-4" />
-        <span>Rs 2000 ya zyada ke order pe delivery free</span>
+    <section className="max-w-7xl mx-auto px-4 pt-28">
+      <div className="rounded-3xl p-6 md:p-10 text-cocoa-900" style={{ background: 'linear-gradient(135deg,#f3d77a,#b8901f)' }}>
+        <h1 className="text-3xl md:text-5xl font-extrabold">Ghar ka saman, ghar tak</h1>
+        <p className="mt-2 font-medium">Apna Daska Mart: Daska ki online grocery.</p>
+        <a href="#shop" className="mt-4 inline-block rounded-xl bg-cocoa-900 px-5 py-3 font-bold text-gold-200">Khareedari shuru karein</a>
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs text-gold-100/70">
+        <span className="flex flex-col items-center gap-1"><Truck className="w-5 h-5 text-gold-300" />Rs 2000 pe free delivery</span>
+        <span>Cash on<br />delivery</span>
+        <span>Daska aur<br />aas paas</span>
       </div>
     </section>
   );

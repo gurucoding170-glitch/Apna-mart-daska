@@ -8,13 +8,17 @@ interface ProductGridProps {
   search: string;
   activeCategory: Category | 'All';
   onAdd: (p: Product) => void;
+  onCategory: (c: Category | 'All') => void;
 }
 
 export default function ProductGrid({
   search,
   activeCategory,
   onAdd,
+  onCategory,
 }: ProductGridProps) {
+  const cats = [...new Set(PRODUCTS.map((p) => p.category))];
+
   const filtered = useMemo(() => {
     return PRODUCTS.filter((p) => {
       const matchesCategory =
@@ -30,15 +34,23 @@ export default function ProductGrid({
   }, [search, activeCategory]);
 
   return (
-    <section id="shop" className="max-w-7xl mx-auto px-4 md:px-6 py-16">
+    <section id="shop" className="max-w-7xl mx-auto px-4 md:px-6 py-8 scroll-mt-40">
+      <div className="flex gap-3 overflow-x-auto pb-4">
+        {cats.map((c) => (
+          <button key={c} onClick={() => onCategory(c)} className="shrink-0 w-20 text-center text-[11px] text-gold-100/80">
+            <img src={PRODUCTS.find((p) => p.category === c)?.image} alt="" loading="lazy" className={`mx-auto mb-1 h-16 w-16 rounded-full bg-white object-contain p-2 border-2 ${activeCategory === c ? 'border-gold-300' : 'border-transparent'}`} />
+            {c}
+          </button>
+        ))}
+      </div>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-center mb-10"
+        className="mb-5"
       >
         <h2 className="text-3xl md:text-4xl font-bold gold-gradient-text mb-2">
-          Explore the Collection
+          {activeCategory === 'All' ? 'Saare products' : activeCategory}
         </h2>
         <p className="text-gold-100/50 text-sm">
           {filtered.length} {filtered.length === 1 ? 'product' : 'products'} found

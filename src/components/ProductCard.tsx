@@ -30,7 +30,7 @@ export default function ProductCard({ product, onAdd, index }: ProductCardProps)
       onClick={() => navigate(`/product/${product.id}`)}
       className="group relative rounded-2xl bg-cocoa-900/40 border border-gold-300/10 overflow-hidden hover:border-gold-300/30 transition-all hover:shadow-card cursor-pointer"
     >
-      <div className={`relative h-44 bg-gradient-to-br ${product.gradient} flex items-center justify-center p-3 overflow-hidden`}>
+      <div className={`relative h-44 bg-white flex items-center justify-center p-3 overflow-hidden`}>
         <motion.img
           src={product.image}
           alt={product.name}
@@ -39,7 +39,7 @@ export default function ProductCard({ product, onAdd, index }: ProductCardProps)
           width="266"
           height="266"
           className="h-full w-auto object-contain drop-shadow-xl z-10"
-          whileHover={{ scale: 1.1, rotate: 3 }}
+          whileHover={{ scale: 1.05 }}
           transition={{ type: 'spring', stiffness: 300 }}
         />
         {product.badge && (
@@ -66,6 +66,7 @@ export default function ProductCard({ product, onAdd, index }: ProductCardProps)
             }`}
           >
             {added ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+            {added ? 'Added' : 'Add'}
           </button>
         </div>
       </div>
