@@ -1,4 +1,3 @@
-import { deliveryCharge } from '@/data/delivery';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import type { CartApi } from '@/hooks/useCart';
@@ -18,8 +17,7 @@ export default function CartDrawer({
   onCheckout,
 }: CartDrawerProps) {
   const { items, updateQty, remove, subtotal, count } = cart;
-  const deliveryFee = deliveryCharge(items);
-  const total = subtotal + deliveryFee;
+  const total = subtotal;
 
   return (
     <AnimatePresence>
@@ -129,9 +127,7 @@ export default function CartDrawer({
                 </div>
                 <div className="flex justify-between text-sm text-gold-100/60">
                   <span>Delivery</span>
-                  <span className={deliveryFee === 0 ? 'text-success font-medium' : ''}>
-                    {deliveryFee === 0 ? 'FREE' : `PKR ${deliveryFee}`}
-                  </span>
+                  <span>Checkout pe</span>
                 </div>
                 <div className="flex justify-between text-base font-bold text-gold-50 pt-2 border-t border-gold-300/10">
                   <span>Total</span>

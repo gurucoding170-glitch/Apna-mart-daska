@@ -15,7 +15,7 @@ export default function CategoryPage({ search, onAdd }: { search: string; onAdd:
   }, [category]);
 
   return (
-    <div className="pt-28">
+    <div className="pt-36">
       <ProductGrid
         search={search}
         activeCategory={category ?? 'All'}

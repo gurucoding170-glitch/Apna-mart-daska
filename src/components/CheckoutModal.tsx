@@ -1,9 +1,8 @@
-import { deliveryCharge } from '@/data/delivery';
+import { deliveryCharge, CITY, OUTSIDE, SAME_DAY_EXTRA } from '@/data/delivery';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, CheckCircle2, Loader2, User, Phone } from 'lucide-react';
 import type { CartApi } from '@/hooks/useCart';
-import { DELIVERY_AREAS } from '@/data/products';
 
 interface CheckoutModalProps {
   open: boolean;
@@ -19,7 +18,10 @@ export default function CheckoutModal({ open, onClose, cart }: CheckoutModalProp
   const [address, setAddress] = useState('');
   const [status, setStatus] = useState<'form' | 'loading' | 'success'>('form');
 
-  const deliveryFee = deliveryCharge(items);
+  const [sameDay, setSameDay] = useState(false);
+  const express = area === CITY && sameDay;
+  const deliveryFee = deliveryCharge(items, area, express);
+  const timing = area === CITY ? (express ? 'Same day' : '3 din ke andar') : 'Courier';
   const total = subtotal + deliveryFee;
 
   const canSubmit = name.trim() && phone.trim() && area && address.trim();
@@ -44,6 +46,7 @@ export default function CheckoutModal({ open, onClose, cart }: CheckoutModalProp
 👤 *Customer:* ${name.trim()}
 📞 *Phone:* ${phone.trim()}
 📍 *Area:* ${area}
+⏱️ *Delivery time:* ${timing}
 🏠 *Address:* ${address.trim()}
 
 --- *ORDER DETAILS* ---
@@ -59,7 +62,7 @@ _Payment Mode: Cash on Delivery_`;
       method: 'POST',
       mode: 'no-cors',
       keepalive: true,
-      body: JSON.stringify({ name: name.trim(), phone: `'${phone.trim()}`, address: `${area}, ${address.trim()}`, items: itemsText, total }),
+      body: JSON.stringify({ name: name.trim(), phone: `'${phone.trim()}`, address: `${area} (${timing}), ${address.trim()}`, items: itemsText, total }),
     }).catch(() => {});
 
     // 4. Open WhatsApp
@@ -167,7 +170,7 @@ _Payment Mode: Cash on Delivery_`;
                       <div className="flex justify-between text-sm text-gold-100/50 pt-2 border-t border-gold-300/10">
                         <span>Delivery</span>
                         <span className={deliveryFee === 0 ? 'text-success' : ''}>
-                          {deliveryFee === 0 ? 'FREE' : `PKR ${deliveryFee}`}
+                          {!area ? 'Area chunein' : deliveryFee === 0 ? 'FREE' : `PKR ${deliveryFee}`}
                         </span>
                       </div>
                       <div className="flex justify-between font-bold text-gold-50 pt-2 border-t border-gold-300/10">
@@ -217,12 +220,18 @@ _Payment Mode: Cash on Delivery_`;
                         <option value="" className="bg-ink-800">
                           Select your area...
                         </option>
-                        {DELIVERY_AREAS.map((a) => (
+                        {[CITY, OUTSIDE].map((a) => (
                           <option key={a} value={a} className="bg-ink-800">
                             {a}
                           </option>
                         ))}
                       </select>
+                      {area === CITY && (
+                        <label className="mt-2 flex items-center gap-2 text-sm text-gold-100/80">
+                          <input type="checkbox" checked={sameDay} onChange={(e) => setSameDay(e.target.checked)} />
+                          Same day delivery (+Rs {SAME_DAY_EXTRA}, 2 baje tak order)
+                        </label>
+                      )}
                     </div>
 
                     {/* address */}

@@ -25,6 +25,9 @@ export default function Header({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-gold-300/15">
+      <p className="bg-gold-300 px-3 py-1 text-center text-[11px] leading-tight font-medium text-cocoa-900">
+        Daska City: 3 din mein delivery (same day +Rs 200). Bahar aur villages: courier rate, bhaari saman mehnga parega.
+      </p>
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* top row */}
         <div className="flex items-center justify-between h-16 gap-4">
