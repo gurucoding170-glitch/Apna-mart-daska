@@ -16,6 +16,14 @@ const link = (path, text) => `<li><a href="${path}">${esc(text)}</a></li>`;
 const productPath = (p) => `/product/${encodeURIComponent(p.id)}`;
 const urls = [];
 
+// Title 60 characters tak (Bing/Google lamba title kaat dete hain)
+function shortTitle(name) {
+  for (const t of [`${name} Price in Daska | Apna Daska Mart`, `${name} Price in Daska`, `${name} | Daska`]) {
+    if (t.length <= 60) return t;
+  }
+  return name.length <= 60 ? name : name.slice(0, 60).replace(/\s+\S*$/, '');
+}
+
 function page(path, title, desc, body, schema) {
   const head = `<link rel="canonical" href="${SITE}${path}" />` +
     (schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : '');
@@ -47,7 +55,7 @@ for (const c of cats) {
 }
 
 for (const p of PRODUCTS) {
-  page(productPath(p), `${p.name} Price in Daska | Apna Daska Mart`,
+  page(productPath(p), shortTitle(p.name),
     `${p.name}: Rs ${p.price}. ${p.tagline}. Apna Daska Mart, Daska.`,
     `<h1>${esc(p.name)}</h1><p>${esc(p.tagline)}</p><p>Price: Rs ${p.price}</p><a href="/">All products</a>`,
     { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.tagline,
