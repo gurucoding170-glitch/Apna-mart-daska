@@ -1,3 +1,4 @@
+import { deliveryCharge } from '@/data/delivery';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, CheckCircle2, Loader2, User, Phone } from 'lucide-react';
@@ -18,7 +19,7 @@ export default function CheckoutModal({ open, onClose, cart }: CheckoutModalProp
   const [address, setAddress] = useState('');
   const [status, setStatus] = useState<'form' | 'loading' | 'success'>('form');
 
-  const deliveryFee = subtotal >= 2000 ? 0 : 299;
+  const deliveryFee = deliveryCharge(items);
   const total = subtotal + deliveryFee;
 
   const canSubmit = name.trim() && phone.trim() && area && address.trim();

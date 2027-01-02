@@ -9,9 +9,9 @@ export default function Hero() {
         <a href="#shop" className="mt-4 inline-block rounded-xl bg-cocoa-900 px-5 py-3 font-bold text-gold-200">Khareedari shuru karein</a>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs text-gold-100/70">
-        <span className="flex flex-col items-center gap-1"><Truck className="w-5 h-5 text-gold-300" />Rs 2000 pe free delivery</span>
+        <span className="flex flex-col items-center gap-1"><Truck className="w-5 h-5 text-gold-300" />Poore Pakistan mein delivery</span>
         <span>Cash on<br />delivery</span>
-        <span>Daska aur<br />aas paas</span>
+        <span>Charges wazan<br />ke hisaab se</span>
       </div>
     </section>
   );

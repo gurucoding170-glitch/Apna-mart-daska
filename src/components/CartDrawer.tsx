@@ -1,3 +1,4 @@
+import { deliveryCharge } from '@/data/delivery';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import type { CartApi } from '@/hooks/useCart';
@@ -9,8 +10,6 @@ interface CartDrawerProps {
   onCheckout: () => void;
 }
 
-const DELIVERY_FEE = 299;
-const FREE_DELIVERY_THRESHOLD = 2000;
 
 export default function CartDrawer({
   open,
@@ -19,10 +18,8 @@ export default function CartDrawer({
   onCheckout,
 }: CartDrawerProps) {
   const { items, updateQty, remove, subtotal, count } = cart;
-  const deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD || subtotal === 0 ? 0 : DELIVERY_FEE;
+  const deliveryFee = deliveryCharge(items);
   const total = subtotal + deliveryFee;
-  const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
-  const progress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
 
   return (
     <AnimatePresence>
@@ -56,28 +53,6 @@ export default function CartDrawer({
                 <X className="w-5 h-5" />
               </button>
             </div>
-
-            {/* free delivery progress */}
-            {items.length > 0 && (
-              <div className="px-5 py-3 bg-cocoa-900/40 border-b border-gold-300/10">
-                {remaining > 0 ? (
-                  <p className="text-xs text-gold-100/60 mb-2">
-                    Add <span className="font-semibold text-gold-300">PKR {remaining}</span> more for FREE delivery!
-                  </p>
-                ) : (
-                  <p className="text-xs text-success mb-2 font-medium">
-                    You've unlocked FREE delivery!
-                  </p>
-                )}
-                <div className="h-1.5 rounded-full bg-cocoa-700 overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-gold-300 to-gold-400"
-                    animate={{ width: `${progress}%` }}
-                    transition={{ type: 'spring', stiffness: 200 }}
-                  />
-                </div>
-              </div>
-            )}
 
             {/* items */}
             <div className="flex-1 overflow-y-auto p-5 space-y-3">
