@@ -24,6 +24,9 @@ function shortTitle(name) {
   return name.length <= 60 ? name : name.slice(0, 60).replace(/\s+\S*$/, '');
 }
 
+// Site load hone tak visitor ko saada text ke bajaye loading screen
+const splash = '<div id="splash" style="position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#0c0b09;color:#d4af37;font:700 24px system-ui,sans-serif">Apna Daska Mart…</div><noscript><style>#splash{display:none!important}</style></noscript>';
+
 function page(path, title, desc, body, schema) {
   const head = `<link rel="canonical" href="${SITE}${path}" />` +
     (schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : '');
@@ -31,7 +34,7 @@ function page(path, title, desc, body, schema) {
     .replace(/<title>.*?<\/title>/s, () => `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(desc))
     .replace('</head>', () => head + '</head>')
-    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root">${splash}${body}</div>`);
   const dir = 'dist' + decodeURIComponent(path === '/' ? '' : path);
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}/index.html`, html);
