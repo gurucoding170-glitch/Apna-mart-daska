@@ -1,27 +1,11 @@
+import { FAQS } from '@/data/faqs';
 import { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 
 export default function HomeFAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
-  const faqs = [
-    {
-      q: "Daska mein delivery kitne time mein hoti hai?",
-      a: "Daska city aur qareebi ilaqon mein order confirm hone ke 2 se 4 ghante ke andar delivery kar di jaati hai."
-    },
-    {
-      q: "Kya Cash on Delivery (COD) available hai?",
-      a: "Jee haan, aap order receive karte waqt cash pay kar sakte hain. Online bank transfer ki sahulat bhi mojud hai."
-    },
-    {
-      q: "Kya saare products 100% original hain?",
-      a: "Bilkul! Hum tamam grocery items, bakery specialties, aur snacks direct official distributors se procure karte hain."
-    },
-    {
-      q: "Order cancel ya change kaise karein?",
-      a: "Order place karne ke baad aap humare WhatsApp number par message karke order modify ya cancel karwa sakte hain."
-    }
-  ];
+  const faqs = FAQS;
 
   return (
     <section className="py-12 px-4 md:px-6 max-w-4xl mx-auto border-t border-gold-300/10 mt-12">
