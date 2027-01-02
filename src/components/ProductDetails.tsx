@@ -74,7 +74,7 @@ export default function ProductDetails({ onAdd }: ProductDetailsProps) {
     <div className="min-h-screen bg-cocoa-950 text-gold-50 pt-20 pb-16 px-4 md:px-8 max-w-7xl mx-auto">
       {/* Dynamic SEO & Schema Insertion */}
       <SEO
-        title={`${product.name} - Buy Online in Daska | Apna Daska Mart`}
+        title={product.name.length > 50 ? product.name.slice(0, 60) : `${product.name} | Daska`}
         description={`Order 100% original ${product.name} online in Daska for PKR ${product.price}. Fast local home delivery.`}
         keywords={`${product.name}, buy ${product.name} online, ${product.name} price in pakistan, grocery delivery daska`}
         image={product.image}
