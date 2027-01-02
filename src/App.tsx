@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import ProductDetails from './components/ProductDetails';
 import About from './About';
 import FAQ from './FAQ';
@@ -17,6 +17,8 @@ import BlogList from './components/BlogList';
 import BlogDetails from './components/BlogDetails';
 
 
+import CategoryPage from './components/CategoryPage';
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -33,6 +35,14 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const cart = useCart();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  // Header ki category kisi bhi page se dabayen to products nazar aayen
+  const pickCategory = (c: Category | 'All') => {
+    setActiveCategory(c);
+    if (pathname !== '/') navigate('/');
+  };
 
   const handleAdd = (product: Product) => {
     cart.add(product);
@@ -52,7 +62,7 @@ export default function App() {
         search={search}
         onSearch={setSearch}
         activeCategory={activeCategory}
-        onCategory={setActiveCategory}
+        onCategory={pickCategory}
         cartCount={cart.count}
         onCartClick={() => setCartOpen(true)}
       />
@@ -75,6 +85,8 @@ export default function App() {
               </>
             }
           />
+
+          <Route path="/category/:name" element={<CategoryPage search={search} onAdd={handleAdd} />} />
 
           {/* Dedicated Product Details Page */}
           <Route
