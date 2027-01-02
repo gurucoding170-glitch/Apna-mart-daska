@@ -7,6 +7,7 @@ const server = await createServer({ server: { middlewareMode: true }, appType: '
 const { PRODUCTS } = await server.ssrLoadModule('/src/data/products.ts');
 const { BLOGS } = await server.ssrLoadModule('/src/data/blogs.ts');
 await (await server.ssrLoadModule('/src/data/sheet.ts')).loadSheet();
+const { FAQS } = await server.ssrLoadModule('/src/data/faqs.ts');
 await server.close();
 
 const base = readFileSync('dist/index.html', 'utf8');
@@ -59,10 +60,14 @@ for (const b of BLOGS) {
 }
 page('/blog', 'Blog | Apna Daska Mart', 'Snacks aur grocery ke bare mein articles.',
   `<h1>Blog</h1><ul>${BLOGS.map((b) => link('/blog/' + b.slug, b.title)).join('')}</ul>`);
-for (const [path, name] of [['/about', 'About Us'], ['/faq', 'FAQ'], ['/contact', 'Contact']]) {
+for (const [path, name] of [['/about', 'About Us'], ['/contact', 'Contact']]) {
   page(path, `${name} | Apna Daska Mart`, `${name} - Apna Daska Mart, Daska.`,
     `<h1>${name}</h1><p>Apna Daska Mart, Daska. WhatsApp: +92 305 6241497</p>`);
 }
+
+page('/faq', 'Delivery aur order ke sawal | Apna Daska Mart', 'Daska mein delivery charges, waqt, cash on delivery aur courier ke sawalon ke jawab.',
+  `<h1>Aam sawal</h1>${FAQS.map((f) => `<h2>${esc(f.q)}</h2><p>${esc(f.a)}</p>`).join('')}`,
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 
 writeFileSync('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
